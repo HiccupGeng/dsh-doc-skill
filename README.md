@@ -20,6 +20,7 @@ A zero-dependency, pure-Markdown [DeepSeek Harness (DSH)](https://github.com/dee
 - "Consolidate, don't rewrite": stacks on top of existing plans/discussions in the session
 - Exception-file protection (`README.md`, `CHANGELOG.md`, `LICENSE`, etc. never go into `docs/`)
 - Hot-reload: drop the file in, no DSH restart needed
+- Ships with a full English counterpart: `doc-en.md` (skill `doc-en`), same functionality
 
 ### Install
 
@@ -28,11 +29,13 @@ A zero-dependency, pure-Markdown [DeepSeek Harness (DSH)](https://github.com/dee
 ```bash
 # Linux / macOS
 mkdir -p ~/.dsh/skills
-cp doc.md ~/.dsh/skills/doc.md
+cp doc.md ~/.dsh/skills/doc.md          # Chinese version (skill: doc)
+cp doc-en.md ~/.dsh/skills/doc-en.md    # English version (skill: doc-en)
 
 # Windows PowerShell
 New-Item -ItemType Directory -Path "$env:USERPROFILE\.dsh\skills" -Force
 Copy-Item doc.md "$env:USERPROFILE\.dsh\skills\doc.md"
+Copy-Item doc-en.md "$env:USERPROFILE\.dsh\skills\doc-en.md"
 ```
 
 **Option B — project level (this project only, ships with the repo):**
@@ -54,7 +57,7 @@ DSH scans skill roots with hot reload: once the file is in place, the `doc` skil
 /doc 生产环境部署说明文档
 ```
 
-Type `/doc <document type or title>` in the DSH Web/TUI composer, or simply ask in natural language (e.g. "write me a regression test plan") — the model auto-loads this skill.
+Type `/doc <document type or title>` in the DSH Web/TUI composer, or simply ask in natural language (e.g. "write me a regression test plan") — the model auto-loads this skill. For the English skill, type `/doc-en <document type or title>` (e.g. `/doc-en Order System Development Implementation Plan`).
 
 ### Output
 
@@ -84,6 +87,7 @@ Adapted from a Claude Code custom slash command (`/doc`); the frontmatter follow
 - 与已有规划/讨论内容「固化而非重写」地叠加落盘
 - 例外文件保护（README.md / CHANGELOG.md / LICENSE 等不进 docs/）
 - 热加载：文件放入即生效，无需重启 DSH
+- 附带英文版技能 `doc-en.md`（技能名 `doc-en`），功能一致
 
 ### 安装
 
@@ -92,11 +96,13 @@ Adapted from a Claude Code custom slash command (`/doc`); the frontmatter follow
 ```bash
 # Linux / macOS
 mkdir -p ~/.dsh/skills
-cp doc.md ~/.dsh/skills/doc.md
+cp doc.md ~/.dsh/skills/doc.md          # Chinese version (skill: doc)
+cp doc-en.md ~/.dsh/skills/doc-en.md    # English version (skill: doc-en)
 
 # Windows PowerShell
 New-Item -ItemType Directory -Path "$env:USERPROFILE\.dsh\skills" -Force
 Copy-Item doc.md "$env:USERPROFILE\.dsh\skills\doc.md"
+Copy-Item doc-en.md "$env:USERPROFILE\.dsh\skills\doc-en.md"
 ```
 
 方式二：项目级（仅当前项目生效，随仓库分发）
@@ -118,7 +124,7 @@ DSH 技能目录**热加载**：文件放入后无需重启，下一次会话即
 /doc 生产环境部署说明文档
 ```
 
-在 DSH Web / TUI 输入框直接输入 `/doc <文档类型或标题>`，或直接用自然语言让模型生成（如「帮我写一份回归测试计划」），模型会自动加载本技能。
+在 DSH Web / TUI 输入框直接输入 `/doc <文档类型或标题>`，或直接用自然语言让模型生成（如「帮我写一份回归测试计划」），模型会自动加载本技能。英文版请输入 `/doc-en <文档类型或标题>`（如 `/doc-en Order System Development Implementation Plan`）。
 
 ### 生成的文件
 
